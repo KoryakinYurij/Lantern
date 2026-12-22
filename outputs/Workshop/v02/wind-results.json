@@ -1,0 +1,374 @@
+{
+  "purpose": "Known-film regression, not a held-out test",
+  "browser": "143.0.7499.0",
+  "viewport": {
+    "width": 720,
+    "height": 1280
+  },
+  "sampledTimecodesSeconds": [
+    0,
+    2.85,
+    5.32,
+    5.6,
+    6.65,
+    7.9
+  ],
+  "originalC": {
+    "sha256": "1822568d72d182a40c51fd8e922f21025c2629e087e217d45388d7f3a0141083",
+    "visualReviewAt": "outputs/Workshop/experiment-01/review.md",
+    "signedGapAt7_90Px": -5.84,
+    "drawnOpeningHull": {
+      "width": 180,
+      "height": 103.83333333333333,
+      "bottom": 1093.9666666666667,
+      "supportedBottom": null
+    }
+  },
+  "variants": {
+    "100": {
+      "filmSha256": "5491d4aa7d9b6b1b51c7523cc32f3feb179b3f135111537bca61137200e0de7a",
+      "kitNumericChecksPassed": 10,
+      "finalSignedGapPx": -5.8400071346137565,
+      "supportSweep": {
+        "count": 161,
+        "stepSeconds": 0.05,
+        "maxVerticalGapPx": 3.1853335258347215e-07,
+        "minInsideTableMarginPx": -4.444522340918411e-05
+      },
+      "motor": {
+        "rangeBeforeOff": {
+          "t": 5.379,
+          "supportY": 1093.9999999555625,
+          "tableY": 1094,
+          "signedGap": 25.0452959506016,
+          "supportMargin": 21.22397090467871,
+          "values": {
+            "motorActive": 1,
+            "fanSpeed": 780,
+            "knobAngle": 37,
+            "wind": 1,
+            "cameraZoom": 1
+          }
+        },
+        "atOff": {
+          "t": 5.38,
+          "supportY": 1093.9999999522033,
+          "tableY": 1094,
+          "signedGap": 24.99558329737829,
+          "supportMargin": 21.170991291259384,
+          "values": {
+            "motorActive": 0,
+            "fanSpeed": 780,
+            "knobAngle": 37,
+            "wind": 1,
+            "cameraZoom": 1
+          }
+        },
+        "settledOff": {
+          "t": 5.65,
+          "supportY": 1094.0000000296097,
+          "tableY": 1094,
+          "signedGap": 11.586176214093712,
+          "supportMargin": 11.161041999608983,
+          "values": {
+            "motorActive": 0,
+            "fanSpeed": 587.45163526925,
+            "knobAngle": -42,
+            "wind": 0.10970893547730387,
+            "cameraZoom": 1
+          }
+        }
+      },
+      "mobile": {
+        "viewport": [
+          390,
+          844
+        ],
+        "offline": true,
+        "pause": true,
+        "restart": true,
+        "loop": true,
+        "pageErrors": 0,
+        "externalRequests": 0
+      },
+      "seekRepeatable": true,
+      "actualDrawnHull": {
+        "opening": {
+          "hullWidthPx": 180,
+          "hullHeightPx": 103.83333333333333,
+          "rasterSupportedBottomVsTableYPx": -0.03333333333330302
+        },
+        "wind": {
+          "hullWidthPx": 180,
+          "hullHeightPx": 104.16666666666667,
+          "rasterSupportedBottomVsTableYPx": -0.10047800481083868
+        },
+        "before-off": {
+          "hullWidthPx": 180,
+          "hullHeightPx": 104.16666666666667,
+          "rasterSupportedBottomVsTableYPx": -0.13024498032450538
+        },
+        "after-off": {
+          "hullWidthPx": 180,
+          "hullHeightPx": 103.83333333333333,
+          "rasterSupportedBottomVsTableYPx": -0.14932569110351324
+        },
+        "edge-contact": {
+          "hullWidthPx": 190.33333333333334,
+          "hullHeightPx": 109.83333333333333,
+          "rasterSupportedBottomVsTableYPx": -0.06527063135422395
+        },
+        "final": {
+          "hullWidthPx": 279,
+          "hullHeightPx": 161,
+          "rasterSupportedBottomVsTableYPx": -0.08038857708061187
+        }
+      }
+    },
+    "125": {
+      "filmSha256": "10c5e228e73e98453c1e35526168b8c65371ebd0353e42203cff641ed44741bd",
+      "kitNumericChecksPassed": 10,
+      "finalSignedGapPx": -5.839990238953078,
+      "supportSweep": {
+        "count": 161,
+        "stepSeconds": 0.05,
+        "maxVerticalGapPx": 3.981667759944685e-07,
+        "minInsideTableMarginPx": -4.592170910200366e-05
+      },
+      "motor": {
+        "rangeBeforeOff": {
+          "t": 5.379,
+          "supportY": 1093.9999999444535,
+          "tableY": 1094,
+          "signedGap": 19.60865966535698,
+          "supportMargin": 14.832003357953454,
+          "values": {
+            "motorActive": 1,
+            "fanSpeed": 780,
+            "knobAngle": 37,
+            "wind": 1,
+            "cameraZoom": 1
+          }
+        },
+        "atOff": {
+          "t": 5.38,
+          "supportY": 1093.9999999402542,
+          "tableY": 1094,
+          "signedGap": 19.559031055859123,
+          "supportMargin": 14.778291048210463,
+          "values": {
+            "motorActive": 0,
+            "fanSpeed": 780,
+            "knobAngle": 37,
+            "wind": 1,
+            "cameraZoom": 1
+          }
+        },
+        "settledOff": {
+          "t": 5.65,
+          "supportY": 1094.0000000370121,
+          "tableY": 1094,
+          "signedGap": 6.965530868745759,
+          "supportMargin": 6.434113100639706,
+          "values": {
+            "motorActive": 0,
+            "fanSpeed": 587.45163526925,
+            "knobAngle": -42,
+            "wind": 0.10970893547730387,
+            "cameraZoom": 1
+          }
+        }
+      },
+      "mobile": {
+        "viewport": [
+          390,
+          844
+        ],
+        "offline": true,
+        "pause": true,
+        "restart": true,
+        "loop": true,
+        "pageErrors": 0,
+        "externalRequests": 0
+      },
+      "seekRepeatable": true,
+      "actualDrawnHull": {
+        "opening": {
+          "hullWidthPx": 225,
+          "hullHeightPx": 129.83333333333334,
+          "rasterSupportedBottomVsTableYPx": -0.04500000000007276
+        },
+        "wind": {
+          "hullWidthPx": 225,
+          "hullHeightPx": 130.16666666666666,
+          "rasterSupportedBottomVsTableYPx": -0.003930839346821813
+        },
+        "before-off": {
+          "hullWidthPx": 225,
+          "hullHeightPx": 130.16666666666666,
+          "rasterSupportedBottomVsTableYPx": -0.04113955873890518
+        },
+        "after-off": {
+          "hullWidthPx": 225,
+          "hullHeightPx": 129.83333333333334,
+          "rasterSupportedBottomVsTableYPx": -0.06499044721294922
+        },
+        "edge-contact": {
+          "hullWidthPx": 237.66666666666666,
+          "hullHeightPx": 137.33333333333334,
+          "rasterSupportedBottomVsTableYPx": -0.1347666038727766
+        },
+        "final": {
+          "hullWidthPx": 348.5,
+          "hullHeightPx": 201.33333333333334,
+          "rasterSupportedBottomVsTableYPx": -0.1388190546840633
+        }
+      }
+    }
+  },
+  "pixelAndDrawGeometryComparison": {
+    "opening": {
+      "actualHullRatios": {
+        "width": 1.25,
+        "height": 1.2504012841091494
+      },
+      "diffBBox": [
+        278,
+        964,
+        537,
+        1141
+      ],
+      "allowedEditBounds": [
+        260,
+        934,
+        560,
+        1166
+      ],
+      "unchangedOutsideAllowedBounds": 852000,
+      "unchangedPixelsByRegion": {
+        "room": 237968,
+        "fan": 70560
+      }
+    },
+    "wind": {
+      "actualHullRatios": {
+        "width": 1.25,
+        "height": 1.2495999999999998
+      },
+      "diffBBox": [
+        302,
+        963,
+        560,
+        1141
+      ],
+      "allowedEditBounds": [
+        270,
+        930,
+        585,
+        1166
+      ],
+      "unchangedOutsideAllowedBounds": 847260,
+      "unchangedPixelsByRegion": {
+        "room": 237968,
+        "fan": 70560
+      }
+    },
+    "before-off": {
+      "actualHullRatios": {
+        "width": 1.25,
+        "height": 1.2495999999999998
+      },
+      "diffBBox": [
+        462,
+        962,
+        693,
+        1141
+      ],
+      "allowedEditBounds": [
+        420,
+        930,
+        720,
+        1166
+      ],
+      "unchangedOutsideAllowedBounds": 850800,
+      "unchangedPixelsByRegion": {
+        "room": 237968,
+        "fan": 70560
+      }
+    },
+    "after-off": {
+      "actualHullRatios": {
+        "width": 1.25,
+        "height": 1.2504012841091494
+      },
+      "diffBBox": [
+        475,
+        963,
+        705,
+        1141
+      ],
+      "allowedEditBounds": [
+        440,
+        930,
+        720,
+        1166
+      ],
+      "unchangedOutsideAllowedBounds": 855520,
+      "unchangedPixelsByRegion": {
+        "room": 237968,
+        "fan": 70560
+      }
+    },
+    "edge-contact": {
+      "actualHullRatios": {
+        "width": 1.2486865148861646,
+        "height": 1.2503793626707134
+      },
+      "diffBBox": [
+        473,
+        946,
+        716,
+        1132
+      ],
+      "allowedEditBounds": [
+        465,
+        930,
+        720,
+        1170
+      ],
+      "unchangedOutsideAllowedBounds": 860400,
+      "unchangedPixelsByRegion": {
+        "room": 237968,
+        "fan": 70560
+      }
+    },
+    "final": {
+      "actualHullRatios": {
+        "width": 1.2491039426523298,
+        "height": 1.2505175983436854
+      },
+      "diffBBox": [
+        231,
+        638,
+        581,
+        899
+      ],
+      "allowedEditBounds": [
+        214,
+        615,
+        640,
+        934
+      ],
+      "unchangedOutsideAllowedBounds": 785706,
+      "unchangedPixelsByRegion": {
+        "room": 237968,
+        "neighboring tabletop": 45500
+      }
+    }
+  },
+  "negativeControl": {
+    "onlyRenderedHullDisplacedLocalY": 4,
+    "firstRasterSupportErrorPx": 4.954999999999927,
+    "detected": true
+  }
+}

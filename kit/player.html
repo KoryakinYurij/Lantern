@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern</title>
+<style>
+:root { color-scheme: dark; font: 14px/1.35 system-ui, sans-serif; background: #141311; color: #f7ede0; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 10px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+main { width: 100%; max-width: 640px; display: grid; justify-items: center; gap: 8px; --film-ratio: .5625; }
+#screen { display: block; width: min(100%, max(1px, calc((100vh - 115px) * var(--film-ratio)))); width: min(100%, max(1px, calc((100dvh - 115px) * var(--film-ratio)))); height: auto; aspect-ratio: var(--film-ratio); outline-offset: 3px; background: #211b17; cursor: pointer; touch-action: manipulation; }
+.controls { width: min(100%, max(300px, calc((100dvh - 115px) * var(--film-ratio)))); min-width: 0; display: grid; gap: 3px; }
+.meta { min-width: 0; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #dbc3a9; }
+#film-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#time { flex: none; font-variant-numeric: tabular-nums; }
+.transport { display: flex; align-items: center; gap: 8px; }
+button, input { font: inherit; }
+button { min-height: 44px; min-width: 44px; padding: 0 11px; border: 1px solid #6f5944; border-radius: 6px; background: #2b231c; color: #fff3e5; cursor: pointer; touch-action: manipulation; }
+#play { min-width: 76px; }
+button:hover { border-color: #efb875; }
+#seek { height: 44px; flex: 1 1 0; min-width: 0; margin: 0; accent-color: #efb875; cursor: pointer; }
+:focus-visible { outline: 2px solid #efb875; outline-offset: 2px; }
+#error { max-width: 42ch; margin: 0; color: #ffbea4; }
+</style>
+</head>
+<body>
+<main id="viewer">
+  <canvas id="screen" tabindex="0" role="button" aria-label="Pause or play film">This film requires Canvas 2D.</canvas>
+  <div class="controls" aria-label="Playback controls">
+    <div class="meta"><span id="film-title"></span><span id="time"></span></div>
+    <div class="transport">
+      <button id="play" type="button">Play</button>
+      <button id="restart" type="button" aria-label="Restart" title="Restart">↺</button>
+      <input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Seek through film">
+    </div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <noscript>Enable JavaScript to play this Lantern film.</noscript>
+</main>
+<script type="application/json" id="lantern-sources">__LANTERN_SOURCES__</script>
+<script>
+(() => {
+  'use strict';
+  const warning = document.getElementById('error');
+  try {
+    const embedded = document.getElementById('lantern-sources');
+    for (const source of JSON.parse(embedded.textContent)) {
+      const script = document.createElement('script');
+      script.textContent = source;
+      document.body.append(script);
+    }
+    embedded.remove();
+
+    const canvas = document.getElementById('screen');
+    const playButton = document.getElementById('play');
+    const restart = document.getElementById('restart');
+    const seekBar = document.getElementById('seek');
+    const clock = document.getElementById('time');
+    const title = document.getElementById('film-title');
+    const { duration, width = 720, height = 1280, scale = 1 } = film;
+    if (!Number.isFinite(duration) || duration <= 0) throw Error('film.duration must be positive and finite');
+    if (!Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0) {
+      throw Error('film.width and film.height must be positive integers');
+    }
+    if (!Number.isFinite(scale) || scale <= 0) throw Error('film.scale must be positive and finite');
+    if (typeof draw !== 'function') throw Error('A Lantern scene needs function draw(t, L)');
+
+    title.textContent = document.title = typeof film.title === 'string' && film.title ? film.title : 'Lantern';
+    document.getElementById('viewer').style.setProperty('--film-ratio', width / height);
+    seekBar.max = duration;
+    const { render } = Lantern(canvas, { width, height, scale });
+    let time = 0, running = false, startedAt = 0, raf = 0;
+
+    function label(seconds) {
+      const hundredths = Math.round(seconds * 100);
+      return Math.floor(hundredths / 6000) + ':' + ((hundredths % 6000) / 100).toFixed(2).padStart(5, '0');
+    }
+
+    function paint(t) {
+      const snapshot = render(t, draw);
+      time = t;
+      seekBar.value = t;
+      const elapsed = label(t);
+      seekBar.setAttribute('aria-valuetext', elapsed);
+      clock.textContent = elapsed + ' / ' + label(duration);
+      return snapshot;
+    }
+
+    function setRunning(active) {
+      running = active;
+      playButton.textContent = active ? 'Pause' : 'Play';
+      canvas.setAttribute('aria-label', active ? 'Pause film' : 'Play film');
+    }
+
+    function pause() {
+      cancelAnimationFrame(raf);
+      setRunning(false);
+    }
+
+    function seek(t) {
+      if (!Number.isFinite(t)) throw Error('Seek time must be finite');
+      pause();
+      return paint(Math.min(duration, Math.max(0, t)));
+    }
+
+    function tick(now) {
+      if (!running) return;
+      try {
+        paint(Math.max(0, (now - startedAt) / 1000) % duration);
+        raf = requestAnimationFrame(tick);
+      } catch (error) {
+        pause();
+        warning.hidden = false;
+        warning.textContent = 'Lantern: ' + error.message;
+        throw error;
+      }
+    }
+
+    function play() {
+      if (running) return;
+      if (time >= duration) paint(0);
+      startedAt = performance.now() - time * 1000;
+      setRunning(true);
+      raf = requestAnimationFrame(tick);
+    }
+
+    function toggle() { if (running) pause(); else play(); }
+    function hashTime() {
+      const match = /^#t=([^&#]+)$/.exec(location.hash);
+      const n = match ? Number(match[1]) : NaN;
+      return Number.isFinite(n) ? n : null;
+    }
+
+    playButton.addEventListener('click', toggle);
+    canvas.addEventListener('click', toggle);
+    restart.addEventListener('click', () => {
+      const resume = running;
+      seek(0);
+      if (resume) play();
+    });
+    seekBar.addEventListener('input', () => seek(seekBar.valueAsNumber));
+    window.addEventListener('hashchange', () => { const t = hashTime(); if (t !== null) seek(t); });
+    window.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented) return;
+      if (e.target.closest?.('input, button, textarea, select, [contenteditable]')) return;
+      switch (e.code) {
+        case 'Space':
+        case 'Enter':
+          if (!e.repeat) toggle();
+          break;
+        case 'ArrowLeft': seek(time - (e.shiftKey ? 1 : .1)); break;
+        case 'ArrowRight': seek(time + (e.shiftKey ? 1 : .1)); break;
+        case 'Home': seek(0); break;
+        case 'End': seek(duration); break;
+        default: return;
+      }
+      e.preventDefault();
+    });
+
+    const start = hashTime();
+    seek(start ?? 0);
+    window.LanternPlayer = Object.freeze({ seek, spec: film, time: () => time, play, pause });
+    if (start === null && !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+  } catch (error) {
+    warning.hidden = false;
+    warning.textContent = 'Lantern: ' + error.message;
+    throw error;
+  }
+})();
+</script>
+</body>
+</html>

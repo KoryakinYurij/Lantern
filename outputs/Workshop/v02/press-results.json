@@ -1,0 +1,449 @@
+{
+  "version": "0.2",
+  "film": "press-film.html",
+  "passed": true,
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "scale": 1.5,
+    "duration": 9.5,
+    "pixelWidth": 1080,
+    "pixelHeight": 1920
+  },
+  "shots": [
+    {
+      "id": "01-feed",
+      "t": 1.5,
+      "points": {
+        "ticket.seal": [
+          139.43161010742188,
+          774
+        ],
+        "slider.pin": [
+          442,
+          573.488037109375
+        ],
+        "die.face": [
+          442,
+          683.7518920898438
+        ],
+        "link.top": [
+          408.7355651855469,
+          434.4107971191406
+        ],
+        "link.bottom": [
+          442.0000106295356,
+          573.4880298688034
+        ],
+        "lever.pin": [
+          408.73555455601127,
+          434.41080752213855
+        ]
+      },
+      "values": {
+        "paper.impression": 0
+      },
+      "still": "still-01-feed.png"
+    },
+    {
+      "id": "02-approach",
+      "t": 3.23,
+      "logicalCrop": [
+        307,
+        449,
+        368,
+        385
+      ],
+      "points": {
+        "ticket.seal": [
+          442,
+          774
+        ],
+        "slider.pin": [
+          442,
+          616.5765991210938
+        ],
+        "die.face": [
+          442,
+          726.8403930664062
+        ],
+        "link.top": [
+          417.9598693847656,
+          475.6117858886719
+        ],
+        "link.bottom": [
+          442.00000494575437,
+          616.5765754008379
+        ],
+        "lever.pin": [
+          417.95986443901126,
+          475.61178760714324
+        ]
+      },
+      "values": {
+        "paper.impression": 0
+      },
+      "still": "still-02-approach.png",
+      "cropFile": "crop-02-approach.png",
+      "backingCrop": [
+        460,
+        673,
+        553,
+        578
+      ]
+    },
+    {
+      "id": "03-contact",
+      "t": 4.22,
+      "logicalCrop": [
+        309,
+        694,
+        265,
+        151
+      ],
+      "points": {
+        "ticket.seal": [
+          442,
+          774
+        ],
+        "slider.pin": [
+          442,
+          663.7361450195312
+        ],
+        "die.face": [
+          442,
+          774
+        ],
+        "link.top": [
+          398.11376953125,
+          527.636962890625
+        ],
+        "link.bottom": [
+          441.9999918661369,
+          663.7361895202164
+        ],
+        "lever.pin": [
+          398.1137776651131,
+          527.6369468233559
+        ]
+      },
+      "values": {
+        "paper.impression": 0.7407407407407393
+      },
+      "still": "still-03-contact.png",
+      "cropFile": "crop-03-contact.png",
+      "backingCrop": [
+        463,
+        1041,
+        398,
+        227
+      ]
+    },
+    {
+      "id": "04-release",
+      "t": 5.19,
+      "logicalCrop": [
+        309,
+        630,
+        386,
+        208
+      ],
+      "points": {
+        "ticket.seal": [
+          465.83544921875,
+          774
+        ],
+        "slider.pin": [
+          442,
+          595.885009765625
+        ],
+        "die.face": [
+          442,
+          706.1488647460938
+        ],
+        "link.top": [
+          416.12506103515625,
+          455.2454528808594
+        ],
+        "link.bottom": [
+          441.9999952937264,
+          595.8850197783532
+        ],
+        "lever.pin": [
+          416.12506574142986,
+          455.24546690326787
+        ]
+      },
+      "values": {
+        "paper.impression": 1
+      },
+      "still": "still-04-release.png",
+      "cropFile": "crop-04-release.png",
+      "backingCrop": [
+        463,
+        945,
+        580,
+        312
+      ]
+    },
+    {
+      "id": "05-exit",
+      "t": 5.83,
+      "logicalCrop": [
+        333,
+        669,
+        387,
+        203
+      ],
+      "points": {
+        "ticket.seal": [
+          713.4915771484375,
+          774
+        ],
+        "slider.pin": [
+          442,
+          573.488037109375
+        ],
+        "die.face": [
+          442,
+          683.7518920898438
+        ],
+        "link.top": [
+          408.7355651855469,
+          434.4107971191406
+        ],
+        "link.bottom": [
+          442.0000106295356,
+          573.4880298688034
+        ],
+        "lever.pin": [
+          408.73555455601127,
+          434.41080752213855
+        ]
+      },
+      "values": {
+        "paper.impression": 1
+      },
+      "still": "still-05-exit.png",
+      "cropFile": "crop-05-exit.png",
+      "backingCrop": [
+        499,
+        1003,
+        581,
+        305
+      ]
+    },
+    {
+      "id": "06-rake",
+      "t": 7.42,
+      "logicalCrop": [
+        75,
+        348,
+        570,
+        563
+      ],
+      "points": {
+        "macro.seal": [
+          361.2450256347656,
+          649.102294921875
+        ]
+      },
+      "values": {
+        "paper.impression": 1
+      },
+      "still": "still-06-rake.png",
+      "cropFile": "crop-06-rake.png",
+      "backingCrop": [
+        112,
+        522,
+        856,
+        845
+      ]
+    },
+    {
+      "id": "07-relief",
+      "t": 8.61,
+      "logicalCrop": [
+        105,
+        422,
+        503,
+        423
+      ],
+      "points": {
+        "macro.seal": [
+          355.8919677734375,
+          639.585693359375
+        ]
+      },
+      "values": {
+        "paper.impression": 1
+      },
+      "still": "still-07-relief.png",
+      "cropFile": "crop-07-relief.png",
+      "backingCrop": [
+        157,
+        633,
+        755,
+        635
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "contact-face-to-stock",
+      "t": 4.22,
+      "a": "die.face",
+      "b": "ticket.seal",
+      "axis": "y",
+      "expected": 0,
+      "tolerance": 0.15,
+      "measured": 0,
+      "delta": 0,
+      "passed": true,
+      "coordinates": {
+        "a": [
+          442,
+          774
+        ],
+        "b": [
+          442,
+          774
+        ]
+      }
+    },
+    {
+      "id": "contact-seal-register",
+      "t": 4.22,
+      "a": "die.face",
+      "b": "ticket.seal",
+      "axis": "x",
+      "expected": 0,
+      "tolerance": 0.15,
+      "measured": 0,
+      "delta": 0,
+      "passed": true,
+      "coordinates": {
+        "a": [
+          442,
+          774
+        ],
+        "b": [
+          442,
+          774
+        ]
+      }
+    },
+    {
+      "id": "pin-joints-stay-seated",
+      "t": 3.58,
+      "a": "lever.pin",
+      "b": "link.top",
+      "axis": "y",
+      "expected": 0,
+      "tolerance": 0.15,
+      "measured": -7.340562945046258e-06,
+      "delta": -7.340562945046258e-06,
+      "passed": true,
+      "coordinates": {
+        "a": [
+          410.2812868470307,
+          508.39212770189107
+        ],
+        "b": [
+          410.2812805175781,
+          508.3921203613281
+        ]
+      }
+    },
+    {
+      "id": "die-clears-the-moving-card",
+      "t": 5.19,
+      "a": "die.face",
+      "b": "ticket.seal",
+      "axis": "y",
+      "expected": 67,
+      "tolerance": 4,
+      "measured": 67.85113525390625,
+      "delta": 0.85113525390625,
+      "passed": true,
+      "coordinates": {
+        "a": [
+          442,
+          706.1488647460938
+        ],
+        "b": [
+          465.83544921875,
+          774
+        ]
+      }
+    },
+    {
+      "id": "stock-still-blank-before-pressure",
+      "t": 3.9,
+      "value": "paper.impression",
+      "expected": 0,
+      "tolerance": 0.01,
+      "measured": 0,
+      "delta": 0,
+      "passed": true
+    },
+    {
+      "id": "impression-retained-on-exit",
+      "t": 5.83,
+      "value": "paper.impression",
+      "expected": 1,
+      "tolerance": 0.01,
+      "measured": 1,
+      "delta": 0,
+      "passed": true
+    },
+    {
+      "id": "macro-retains-the-same-impression",
+      "t": 8.61,
+      "value": "paper.impression",
+      "expected": 1,
+      "tolerance": 0.01,
+      "measured": 1,
+      "delta": 0,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "filmSHA256": "aebe6d3d282f468146f8197f4b0943bb1db9181a35041f38d8e87a87b11ac2c4",
+  "sourceSHA256": "4cf48c168b351bedd37e2f387a3edba71fdf6d994c5445f63b076261b3d2448c",
+  "repeatBuildBytesIdentical": true,
+  "environment": {
+    "browser": "Chromium 143.0.7499.0",
+    "viewport": [
+      390,
+      844
+    ],
+    "offline": true,
+    "emulatedTouch": true
+  },
+  "browserBehavior": "Play tap, real playback through the cut, canvas pause tap, range input seek and restart tap. Seek-back reproduces the same anchors. No page errors.",
+  "visualReview": {
+    "sheet": "press-sheet.jpg",
+    "rawInspectorImages": "The shot filenames describe ephemeral inspector outputs; regenerate with kit/qa.cjs.",
+    "findings": [
+      "The feed comes from the left; approach shows bare paper separated from the brass die.",
+      "At dwell the lower lip hides the impression. On release the visibly clear die remains above the exiting ticket. The counterplate sits in the bed at exit.",
+      "The split-star maintains its shape across the cut. In the close-up the highlight migrates across the paper and along the raised edge while the opposed shoulder stays darker."
+    ],
+    "limitations": "Shape/material judgment is human visual inspection, not numeric validation. No blind evaluation or physical-phone test."
+  },
+  "injectedRegression": {
+    "change": "Moved the drawn die and its attached face anchor down 12 logical pixels in an untracked temporary copy.",
+    "inspectorPassed": false,
+    "failedChecks": [
+      {
+        "id": "contact-face-to-stock",
+        "measured": -12
+      },
+      {
+        "id": "die-clears-the-moving-card",
+        "measured": 55.85113525390625
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "lantern-author-kit",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Portable author tools for standalone Lantern films",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
