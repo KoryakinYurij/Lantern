@@ -1,0 +1,59 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "offline": true,
+  "durationSecondsFromCode": 8,
+  "notes": "Pixel observations on a 90x160 canvas. Peak and restart mean absolute RGB differences relative to initial image. Pause difference compares two paused samples 400ms apart. The timeline was sampled after load; first return is approximate.",
+  "results": {
+    "A": {
+      "size": [
+        1080,
+        1920
+      ],
+      "ratio": 0.5625,
+      "visibleText": "",
+      "peak": 24.486,
+      "firstReturnSeconds": 7.806,
+      "pausedPixelsEqual": false,
+      "pauseDifference": 0.456,
+      "resumeDifference": 13.225,
+      "restartDifference": 0.739,
+      "jsErrors": [],
+      "externalRequests": []
+    },
+    "B": {
+      "size": [
+        720,
+        1280
+      ],
+      "ratio": 0.5625,
+      "visibleText": "",
+      "peak": 24.061,
+      "firstReturnSeconds": 7.951,
+      "pausedPixelsEqual": true,
+      "pauseDifference": 0,
+      "resumeDifference": 6.044,
+      "restartDifference": 0.326,
+      "jsErrors": [],
+      "externalRequests": []
+    },
+    "C": {
+      "size": [
+        720,
+        1280
+      ],
+      "ratio": 0.5625,
+      "visibleText": "",
+      "peak": 25.153,
+      "firstReturnSeconds": 7.806,
+      "pausedPixelsEqual": true,
+      "pauseDifference": 0,
+      "resumeDifference": 3.787,
+      "restartDifference": 0.001,
+      "jsErrors": [],
+      "externalRequests": []
+    }
+  }
+}

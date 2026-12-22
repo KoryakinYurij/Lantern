@@ -1,0 +1,30 @@
+{
+  "A/film.html": {
+    "bytes": 63738,
+    "sha256": "dea041f4601c4e9cf1c02e30dfd6af33e2bb1615d7c177813a1a310758ed82fc"
+  },
+  "A/qa/shots.py": {
+    "bytes": 1403,
+    "sha256": "c1dc74a1b59697780f669840f88a4790905389e818b465454ed928b584ea8a0a"
+  },
+  "A/qa/test_playback.py": {
+    "bytes": 4927,
+    "sha256": "2921db90f3fb92047076f1609cdeac5933645e3672ef5da3cee02ea657c65100"
+  },
+  "B/scene.js": {
+    "bytes": 22603,
+    "sha256": "cc666aa12307062a2264f13067f52a6736390ca53465e9571f6096f7e31bf544"
+  },
+  "B/film.html": {
+    "bytes": 33696,
+    "sha256": "b541db914fa5b8abae31d61c55edfb70bc61d01e1ef0bef1b2441b7dc55a5c1f"
+  },
+  "C/scene.js": {
+    "bytes": 15904,
+    "sha256": "69748a623e070e7852a8d19e6bd911c46248a7e995f6f8e975c8ae583e027128"
+  },
+  "C/film.html": {
+    "bytes": 26997,
+    "sha256": "1822568d72d182a40c51fd8e922f21025c2629e087e217d45388d7f3a0141083"
+  }
+}

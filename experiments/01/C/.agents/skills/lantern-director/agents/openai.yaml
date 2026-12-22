@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lantern Director"
+  short_description: "Постановка и проверка короткой 2D-анимации"
+  default_prompt: "Используй $lantern-director для постановки и проверки сцены в этой папке."

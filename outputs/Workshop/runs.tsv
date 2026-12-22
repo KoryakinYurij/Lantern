@@ -1,2 +1,5 @@
 run	date	model	version	task	input_tokens	output_tokens	seconds	fixes	build	visual_10	artifact	notes
 A-20261222T144354356Z	2026-12-22T14:43:54.356Z	не указана	0.1	A					ok		runs/A-20261222T144354356Z	
+wind-01-A	2026-12-22	не указана	HTML	Ветер на столе					ok	9	experiment-01/first/A	Оценка при известных условиях
+wind-01-B	2026-12-22	не указана	pilot	Ветер на столе					ok	8	experiment-01/first/B	Движок и API. Оценка при известных условиях
+wind-01-C	2026-12-22	не указана	pilot	Ветер на столе					ok	9	experiment-01/first/C	Движок, API и навык. Оценка при известных условиях

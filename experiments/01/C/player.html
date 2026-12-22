@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анимация</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#131518;color:#eee;display:grid;place-items:center;font:14px system-ui}
+canvas{display:block;width:100%;height:auto}
+#screen{width:min(100vw,56.25vh);width:min(100vw,56.25dvh);cursor:pointer}
+#grid{display:grid;width:min(96vw,98vh,1040px);grid-template-columns:repeat(4,1fr);gap:10px;padding-block:10px}
+button{color:inherit;background:#26292f;border:none;font:inherit;padding:0 0 6px;cursor:pointer}
+button canvas{margin-bottom:5px}
+[hidden]{display:none!important}
+@media(max-width:620px){#grid{width:96vw;grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<canvas id="screen" width="720" height="1280" aria-label="Анимация. Пробел — пауза."></canvas>
+<section id="grid" hidden></section>
+<script>
+'use strict';
+/*ENGINE*/
+/*AUTHOR*/
+(()=>{
+ const canvas=document.querySelector('#screen'),grid=document.querySelector('#grid');
+ const engine=Lantern(canvas),draw=createFilm(engine.L);
+ const params=new URLSearchParams(location.hash.slice(1));
+ const duration=8;
+ let paused=params.has('t'),pos=Math.max(0,Math.min(duration,Number(params.get('t'))||0)),base;
+ const paint=t=>{window.anchors=engine.render(t,draw)};
+ const jump=t=>{pos=Math.min(duration,Math.max(0,t));paint(pos);base=performance.now()-1000*pos};
+ function toggle(){paused=!paused;base=performance.now()-1000*pos}
+ function frames(){
+   paused=true;grid.replaceChildren();
+   if(!grid.hidden){grid.hidden=true;canvas.hidden=false;jump(pos);return}
+   canvas.hidden=true;grid.hidden=false;
+   for(let i=0;i<8;i++){
+     const t=i===7?7.95:i*1.14;
+     paint(t);
+     const thumb=document.createElement('canvas'),b=document.createElement('button');
+     thumb.width=270;thumb.height=480;thumb.getContext('2d').drawImage(canvas,0,0,270,480);
+     b.append(thumb,t.toFixed(2)+' с');b.onclick=()=>{pos=t;frames()};grid.append(b)
+   }
+ }
+ canvas.onclick=toggle;
+ document.addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.altKey||e.metaKey)return;
+   if(e.code==='KeyS'||(e.code==='Escape'&&!grid.hidden)){frames();return}
+   if(!grid.hidden)return;
+   if(e.code==='Space'){e.preventDefault();toggle()}
+   if(e.code==='KeyR'){paused=false;jump(0)}
+   if(e.code==='ArrowLeft'||e.code==='ArrowRight'){paused=true;jump(pos+(e.code==='ArrowRight'?1:-1)/30)}
+ });
+ function tick(now){
+   if(!paused&&!document.hidden){
+     pos=(Math.max(0,now-base)/1000)%duration;paint(pos)
+   }
+   requestAnimationFrame(tick)
+ }
+ document.addEventListener('visibilitychange',()=>{base=performance.now()-1000*pos});
+ jump(pos);
+ if(params.has('sheet'))frames();
+ requestAnimationFrame(tick)
+})();
+</script></body></html>
