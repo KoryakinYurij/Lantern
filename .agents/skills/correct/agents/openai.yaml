@@ -1,0 +1,5 @@
+interface:
+  display_name: "correct"
+  short_description: "Преобразовать повтор ошибки в проверку"
+policy:
+  allow_implicit_invocation: false

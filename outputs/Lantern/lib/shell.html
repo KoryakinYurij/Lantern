@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110f0d">
+<title>@TITLE@</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#110f0d;color:#fff4db;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden;font:14px system-ui,sans-serif}
+main{width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;position:relative;isolation:isolate;overflow:hidden;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 0 64px #07050488}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#scene{cursor:pointer;background:#ebcf87}
+nav{position:absolute;inset:auto 0 0;opacity:0;pointer-events:none;transition:opacity .2s ease;display:flex;align-items:center;gap:4px;padding:36px 13px max(11px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(18,9,2,.82))}
+main.active nav,nav:focus-within{opacity:1;pointer-events:auto}
+button{color:inherit;background:none;border:0;display:grid;place-items:center;width:34px;height:36px;border-radius:6px;cursor:pointer;flex:none;padding:0}
+button:hover,button:focus-visible{background:#ffefd327}
+button[aria-pressed=true]{color:#ffdc75}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+#sub{font:bold 12px Arial;letter-spacing:1px}
+#sub span{border:1.6px solid;border-radius:4px;padding:1px 2px}
+#time{font-variant-numeric:tabular-nums;font-size:12px}
+input{cursor:pointer;flex:1;min-width:28px;width:50px;height:24px;margin:0 6px;accent-color:#ffe2a1}
+[hidden]{display:none}
+@media (max-width:330px),(max-height:530px){#time{display:none}nav{gap:0;padding-inline:5px}button{width:28px}}
+
+body.grid{overflow:auto;align-items:start;background:#191612}
+body.grid main{display:none}
+#proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(96vw,99vh,1100px);padding:14px 0}
+@media(max-width:640px){#proof{grid-template-columns:repeat(2,minmax(0,1fr));width:94vw}}
+#proof canvas{position:static;height:auto}
+#proof button{font:13px system-ui;display:block;width:100%;height:auto;overflow:hidden;padding:0 0 6px;background:#28231e}
+#proof small{display:block;padding-top:6px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<main aria-label="Анимация. Пробел — пауза, стрелки — перемотка, R — сначала, S — раскадровка.">
+<canvas id="scene" role="img" aria-label="@TITLE@"></canvas>
+<nav aria-label="Воспроизведение">
+<button id="play" aria-label="Пауза" title="Пауза (пробел)"><svg viewBox="0 0 24 24"><path id="playIcon" fill="currentColor" d="M6 4h3v16H6z M15 4h3v16h-3z"/></svg></button>
+<output id="time">0:00</output>
+<input id="seek" aria-label="Позиция" type="range" min="0" max="1" value="0" step="1">
+<button id="sound" aria-label="Звук" title="Звук (M)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="volume" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="sub" aria-label="Субтитры" aria-pressed="false" title="Субтитры (C)"><span>CC</span></button>
+<button id="full" aria-label="На весь экран" title="На весь экран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</nav>
+</main>
+<audio id="voice" preload="none" @AUDIO@></audio>
+<script>
+'use strict';
+(()=>{
+@JS@
+})();
+</script>
+</body>
+</html>

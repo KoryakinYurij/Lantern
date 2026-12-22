@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Найти точные термины и переформулировать задачу"
+policy:
+  allow_implicit_invocation: false

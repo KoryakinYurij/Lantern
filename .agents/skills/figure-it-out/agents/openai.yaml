@@ -1,0 +1,5 @@
+interface:
+  display_name: "figure-it-out"
+  short_description: "Составить и проверить плейбук проекта"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+# The player is assembled from these source files and compared byte-for-byte.
+*.js -text
+*.html -text
+*.png binary
+*.jpg binary
+*.zip binary
+*.mp3 binary

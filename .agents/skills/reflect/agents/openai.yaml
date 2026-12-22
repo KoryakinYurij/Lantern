@@ -1,0 +1,5 @@
+interface:
+  display_name: "reflect"
+  short_description: "Сохранить уроки завершённой работы"
+policy:
+  allow_implicit_invocation: false

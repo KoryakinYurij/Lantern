@@ -1,0 +1,14 @@
+{
+  "name": "lantern",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local 2D animation studio for standalone HTML films",
+  "scripts": {
+    "test": "node outputs/Workshop/verify.cjs",
+    "check": "node outputs/Lantern/studio.cjs check",
+    "catalog": "node outputs/Lantern/studio.cjs catalog"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

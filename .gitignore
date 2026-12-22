@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+/work/unpack-*/
+/work/unpacked.txt
+/work/pstack/
+/work/check.js
+/work/view.html
+/work/*.png
+/work/*.jpg

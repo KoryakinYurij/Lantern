@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lantern"
+  short_description: "Поставить и собрать вертикальный HTML-ролик"
+  default_prompt: "Используй $lantern, чтобы поставить короткую сцену в film.json и собрать автономный film.html."
